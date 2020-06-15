@@ -1,28 +1,43 @@
 package model;
 
 import java.util.Collections;
-import java.util.HashMap;
+import java.util.Comparator;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.TreeMap;
 import javafx.util.Pair;
 
 public class SudokuLogicImpl implements SudokuLogic{
 
     private final int size;
     private final int squareSize;
-    private Map<Pair<Integer, Integer>, Optional<Integer>> initialGrid = new HashMap<>();
-    private Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> sudokuGrid = new HashMap<>();   
+    private static final int EMPTY_VALUE = 0;
+    private int[][] solution;
+    private Map<Pair<Integer, Integer>, Optional<Integer>> initialGrid;
+    private Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> sudokuGrid;
     
-    public SudokuLogicImpl(final int[][] grid, final int size, final int squareSize) {
+    Comparator<Pair<Integer, Integer>> pairComparator = new Comparator<Pair<Integer, Integer>>() {
+        @Override public int compare(Pair<Integer, Integer> p1, Pair<Integer,Integer> p2) {
+            return p1.getKey() == (p2.getKey()) ? p1.getValue().compareTo(p2.getValue()) : p1.getKey().compareTo(p2.getKey());
+        }           
+    };
+    
+    public SudokuLogicImpl(final String[] initialGrid, final String[] currentGrid, final String[] solution, final int size, final int squareSize) {
+        this.sudokuGrid = new TreeMap<>(pairComparator);
+        this.initialGrid = new TreeMap<>(pairComparator);
+        this.solution = new int[size][size];
         this.size = size;
         this.squareSize = squareSize;
+        //this.solution = Arrays.stream(solution).mapToInt(Integer::valueOf).toArray();
+        int c = 0;
         for (int i = 0; i < this.size; i++) {
             for (int j = 0; j < this.size; j++) {
-                sudokuGrid.put(new Pair<>(i, j), grid[i][j] == 0 ? new Pair<>(Optional.empty(), false) : new Pair<>(Optional.of(grid[i][j]), true));
+                this.initialGrid.put(new Pair<>(i, j), Integer.valueOf(initialGrid[c]) == EMPTY_VALUE ? Optional.empty() : Optional.of(Integer.valueOf(initialGrid[c])));
+                this.sudokuGrid.put(new Pair<>(i, j), Integer.valueOf(currentGrid[c]) == EMPTY_VALUE ? new Pair<>(Optional.empty(), false) : new Pair<>(Optional.of(Integer.valueOf(currentGrid[c])), true));
+                this.solution[i][j] = Integer.valueOf(solution[c]);
+                c++;
             }
-        }  
-        initialGrid = sudokuGrid.entrySet().stream().collect(Collectors.toMap(k -> k.getKey(), v -> v.getValue().getKey()));
+        } 
     }
 
     @Override
