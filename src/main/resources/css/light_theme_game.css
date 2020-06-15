@@ -1,0 +1,96 @@
+.root{
+        -fx-background-color: white;
+}
+
+.button{
+	-fx-background-color: transparent;
+	-fx-pref-height: 50px;
+    	-fx-pref-width: 40px;	
+	-fx-font-weight: bold;
+	-fx-border-color:#113660;
+	-fx-border-radius: 30;
+	-fx-text-fill: #113660;
+ 	-fx-border-width: 3;
+	-fx-font-size: 18;
+}
+
+.button:hover{
+	-fx-background-color: #113660;	
+	-fx-font-weight: bold;
+	-fx-border-radius: 30;
+	-fx-background-radius: 30;
+	-fx-text-fill: white;
+}
+
+#deleteBtn{
+	-fx-border-width: 3;
+	-fx-border-color: #113660;
+	
+	-fx-background-size: 30px 20px;
+	-fx-background-color: transparent;
+        -fx-background-repeat: no-repeat;
+        -fx-background-position: center;
+        -fx-background-image: url(../images/light/delete_light_icon.png);
+}
+
+#deleteBtn:hover{
+	-fx-background-image: url(../images/light/delete_light_hover_icon.png);
+}
+
+#exitBtn{
+	-fx-background-color: transparent;
+	-fx-border-radius: 30;
+	-fx-border-width: 3;
+	-fx-border-color: #113660;
+	-fx-text-fill: #113660;
+}
+
+#exitBtn:hover{
+	-fx-background-color: #113660;	
+	-fx-background-radius: 30;
+	-fx-border-width: 3;
+	-fx-text-fill: white;
+}
+
+.text-field{
+	-fx-padding: 5px;
+	-fx-pref-width: 100px;
+    	-fx-pref-height: 100px;
+	-fx-alignment: center;
+        -fx-background-color: transparent;
+	-fx-font-size: 15;	
+	-fx-font-weight: bold;
+	-fx-border-color:#113660;
+	-fx-text-fill: #113660;
+ 	-fx-border-width: 1;
+}
+
+.text-field:focused{
+        -fx-background-color: #7dafe8;
+	-fx-border-width: 2;
+}
+
+.text-field:right{
+	-fx-background-color: #edf2f7;
+}
+
+.text-field:bottom{
+	-fx-background-color: #edf2f7;
+}
+
+.text-field:right:bottom{
+	-fx-background-color: #edf2f7;
+}
+
+
+.text-field:right:focused{
+	-fx-background-color: #7dafe8;
+}
+
+.text-field:bottom:focused{
+	-fx-background-color: #7dafe8;
+}
+
+.text-field:right:bottom:focused{
+	-fx-background-color: #7dafe8;
+}

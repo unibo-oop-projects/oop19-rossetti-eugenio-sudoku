@@ -7,7 +7,7 @@
 <?import java.lang.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="520.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.HomeControllerImpl">
+<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="520.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.HomeControllerImpl">
    <children>
       <BorderPane prefHeight="700.0" prefWidth="520.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
@@ -40,7 +40,7 @@
                         <Insets bottom="50.0" />
                      </VBox.margin>
                   </Button>
-                  <Button fx:id="resumeGameBtn" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#resumeGameBtn" prefHeight="40.0" prefWidth="300.0" text="Resume Game" textAlignment="CENTER">
+                  <Button fx:id="resumeGameBtn" disable="true" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#resumeGameBtn" prefHeight="40.0" prefWidth="300.0" text="Resume Game" textAlignment="CENTER">
                      <VBox.margin>
                         <Insets bottom="50.0" left="-0.0" top="-30.0" />
                      </VBox.margin>
