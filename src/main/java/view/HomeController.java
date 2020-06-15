@@ -1,9 +1,10 @@
 package view;
 
+import java.io.IOException;
+
 public interface HomeController {
     
-
-    void newGameBtn();
+    void newGameBtn() throws IOException;
     
     void resumeGameBtn();
     
