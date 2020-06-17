@@ -17,4 +17,10 @@ public interface SudokuLogic {
     boolean isDone();
     
     Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> getValues();
+
+    String[] getInitialGrid();
+
+    String[] getSolution();
+
+    int getSize();
 }
