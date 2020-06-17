@@ -1,9 +1,8 @@
 package model;
 
 import java.util.Map;
-import java.util.Optional;
-
 import javafx.util.Pair;
+import com.google.common.base.Optional;
 
 /**
  * The Sudoku game model.
