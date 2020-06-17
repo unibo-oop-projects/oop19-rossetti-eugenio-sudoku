@@ -12,12 +12,12 @@
    <children>
       <VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="520.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Button fx:id="exitBtn" alignment="CENTER" contentDisplay="CENTER" maxHeight="30.0" maxWidth="30.0" mnemonicParsing="false" onAction="#exitBtn" prefHeight="27.0" prefWidth="29.0" text="X" textAlignment="CENTER">
+            <Button fx:id="exitBtn" alignment="CENTER" contentDisplay="CENTER" maxHeight="30.0" maxWidth="30.0" mnemonicParsing="false" onAction="#exitBtn" prefHeight="30.0" prefWidth="30.0" text="X" textAlignment="CENTER">
                <font>
                   <Font name="Corbel" size="24.0" />
                </font>
                <VBox.margin>
-                  <Insets bottom="20.0" left="450.0" right="20.0" top="20.0" />
+                  <Insets bottom="20.0" left="465.0" right="20.0" top="20.0" />
                </VBox.margin>
                <padding>
                   <Insets left="10.0" right="10.0" />

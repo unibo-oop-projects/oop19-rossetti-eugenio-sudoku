@@ -1,5 +1,7 @@
 package view;
 
-public interface SettingsController {
+import java.io.IOException;
 
+public interface SettingsController {
+    void exitBtn() throws IOException;
 }

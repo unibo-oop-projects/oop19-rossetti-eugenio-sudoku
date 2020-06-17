@@ -8,6 +8,6 @@ public interface HomeController {
     
     void resumeGameBtn();
     
-    void settingsBtn();
+    void settingsBtn() throws IOException;
     
 }

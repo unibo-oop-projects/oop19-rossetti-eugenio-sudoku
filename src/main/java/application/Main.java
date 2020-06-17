@@ -17,7 +17,7 @@ public final class Main extends Application {
         final Scene scene = new Scene(root);
         // Stage configuration
         stage.setTitle("SuDoKu");
-        scene.getStylesheets().add(ClassLoader.getSystemResource("css/" + "light_theme.css").toExternalForm());
+        scene.getStylesheets().add(ClassLoader.getSystemResource("css/" + "light_theme_home.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
         stage.setMinWidth(stage.getWidth());

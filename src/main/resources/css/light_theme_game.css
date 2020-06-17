@@ -6,12 +6,13 @@
 	-fx-background-color: transparent;
 	-fx-pref-height: 50px;
     	-fx-pref-width: 40px;	
-	-fx-font-weight: bold;
 	-fx-border-color:#113660;
 	-fx-border-radius: 30;
 	-fx-text-fill: #113660;
  	-fx-border-width: 3;
 	-fx-font-size: 18;
+	-fx-background-insets: 0,1,2,0;
+        -fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 .button:hover{
@@ -25,7 +26,6 @@
 #deleteBtn{
 	-fx-border-width: 3;
 	-fx-border-color: #113660;
-	
 	-fx-background-size: 30px 20px;
 	-fx-background-color: transparent;
         -fx-background-repeat: no-repeat;
@@ -63,23 +63,28 @@
 	-fx-border-color:#113660;
 	-fx-text-fill: #113660;
  	-fx-border-width: 1;
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:focused{
         -fx-background-color: #7dafe8;
 	-fx-border-width: 2;
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:right{
 	-fx-background-color: #edf2f7;
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:bottom{
 	-fx-background-color: #edf2f7;
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:right:bottom{
 	-fx-background-color: #edf2f7;
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
 }
 
 

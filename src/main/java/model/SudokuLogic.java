@@ -11,7 +11,7 @@ import javafx.util.Pair;
  */
 public interface SudokuLogic {
 
-void hit(int x,int y, int value);
+    void hit(int x,int y, int value);
     
     void remove(int x, int y);
     

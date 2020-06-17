@@ -28,7 +28,6 @@ public class SudokuLogicImpl implements SudokuLogic{
         this.solution = new int[size][size];
         this.size = size;
         this.squareSize = squareSize;
-        //this.solution = Arrays.stream(solution).mapToInt(Integer::valueOf).toArray();
         int c = 0;
         for (int i = 0; i < this.size; i++) {
             for (int j = 0; j < this.size; j++) {
@@ -81,6 +80,7 @@ public class SudokuLogicImpl implements SudokuLogic{
      
     @Override
     public boolean isDone() {
+        //sistemare
         return sudokuGrid.entrySet()
                          .stream()
                          .map(e -> e.getValue().getValue())
@@ -91,6 +91,7 @@ public class SudokuLogicImpl implements SudokuLogic{
     public Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> getValues() {
         return Collections.unmodifiableMap(sudokuGrid);
     }
+    
 }
 
 

@@ -27,12 +27,12 @@
          <bottom>
             <VBox alignment="CENTER" prefHeight="413.0" prefWidth="620.0" BorderPane.alignment="CENTER">
                <children>
-                  <ComboBox fx:id="cmbBox" prefHeight="40.0" prefWidth="300.0" promptText="Difficulty..">
+                  <ComboBox fx:id="cmbBox" prefHeight="40.0" prefWidth="150.0" promptText="Difficulty..">
                      <VBox.margin>
                         <Insets bottom="20.0" />
                      </VBox.margin>
                      <padding>
-                        <Insets left="111.0" />
+                        <Insets left="30.0" />
                      </padding>
                   </ComboBox>
                   <Button fx:id="newGameBtn" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#newGameBtn" prefHeight="40.0" prefWidth="300.0" text="New Game" textAlignment="CENTER">
@@ -47,9 +47,6 @@
                      <opaqueInsets>
                         <Insets />
                      </opaqueInsets>
-                     <padding>
-                        <Insets left="18.0" />
-                     </padding>
                   </Button>
                </children>
                <BorderPane.margin>

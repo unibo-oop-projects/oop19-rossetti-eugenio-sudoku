@@ -55,9 +55,13 @@ public class HomeControllerImpl implements HomeController {
 
     @FXML
     @Override
-    public void settingsBtn() {
-        // TODO Auto-generated method stub
-        
+    public void settingsBtn() throws IOException {
+        final Parent pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/SettingsController.fxml"));
+        final Stage stage = (Stage) this.root.getScene().getWindow();
+        final Scene scene = new Scene(pane, stage.getScene().getWidth(), stage.getScene().getHeight());
+        scene.getStylesheets().add(ClassLoader.getSystemResource("css/" + "light_theme_settings.css").toExternalForm());
+        stage.setScene(scene);
+        stage.show();
     }
 
 }
