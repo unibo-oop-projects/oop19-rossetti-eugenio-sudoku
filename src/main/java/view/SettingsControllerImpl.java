@@ -40,7 +40,6 @@ public class SettingsControllerImpl implements SettingsController{
     }
     */
 
-    
     @FXML
     @Override
     public void exitBtn() throws IOException {
