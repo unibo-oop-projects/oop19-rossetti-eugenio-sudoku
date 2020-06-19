@@ -1,13 +1,6 @@
 package view;
 
-import java.io.IOException;
+public interface HomeController extends SceneController {
 
-public interface HomeController {
-    
-    void newGameBtn() throws IOException;
-    
-    void resumeGameBtn();
-    
-    void settingsBtn() throws IOException;
-    
+    void setResumeBtn();
 }

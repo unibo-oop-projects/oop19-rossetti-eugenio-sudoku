@@ -1,19 +1,15 @@
 package view;
 
-import java.io.IOException;
-
-import javafx.event.ActionEvent;
+import controller.Settings;
+import controller.SudokuGameHandler;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
+import utilities.Scenes;
 
-public class SettingsControllerImpl implements SettingsController{
+public class SettingsControllerImpl implements SceneController {
 
     @FXML
     private Label darkThemeLabel;
@@ -33,21 +29,54 @@ public class SettingsControllerImpl implements SettingsController{
     @FXML
     private ToggleButton assistsBtn;
 
-    /*
-    @FXML
-    void exitBtn(ActionEvent event) {
+    private View view;
+    private SudokuGameHandler handler; 
+    private Settings settings;
 
+    @FXML
+    public final void darkThemeBtnOnClick() {
+        if (darkThemeBtn.isSelected()) {
+            darkThemeBtn.setText("ON");
+            settings.setDarkTheme();
+        } else {
+            darkThemeBtn.setText("OFF");
+            settings.setDarkTheme();
+        }
+        view.setScene(Scenes.SETTINGS);
     }
-    */
 
     @FXML
+    public final void assistsBtnOnClick() {
+        if (assistsBtn.isSelected()) {
+            assistsBtn.setText("ON");
+            settings.setAssists();
+        } else {
+            assistsBtn.setText("OFF");
+            settings.setAssists();
+        }
+    }
+
+    @FXML
+    public final void exitBtn() {
+        view.setScene(Scenes.HOME);
+    }
+
     @Override
-    public void exitBtn() throws IOException {
-        final Parent pane = FXMLLoader.load(ClassLoader.getSystemResource("layouts/HomeController.fxml"));
-        final Stage stage = (Stage) this.root.getScene().getWindow();
-        final Scene scene = new Scene(pane, stage.getScene().getWidth(), stage.getScene().getHeight());
-        scene.getStylesheets().add(ClassLoader.getSystemResource("css/" + "light_theme_home.css").toExternalForm());
-        stage.setScene(scene);
-        stage.show();
+    public final void setSudokuGameHandler(final SudokuGameHandler handler) {
+        this.handler = handler;
+    }
+
+    @Override
+        public final void setView(final View view) {
+           this.view = view;
+    }
+
+    @Override
+    public final void setSettings() {
+        this.settings = this.handler.getSettings();
+        darkThemeBtn.setSelected(settings.isDarkThemeOn());
+        darkThemeBtn.setText(darkThemeBtn.isSelected() ? "ON" : "OFF");
+        assistsBtn.setSelected(settings.isAssistsOn());
+        assistsBtn.setText(assistsBtn.isSelected() ? "ON" : "OFF");
     }
 }
