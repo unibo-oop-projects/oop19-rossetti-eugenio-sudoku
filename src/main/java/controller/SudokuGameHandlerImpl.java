@@ -15,9 +15,9 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import model.SudokuLogic;
 import model.SudokuLogicImpl;
-import utility.Difficulty;
+import utilities.Difficulty;
 
-public class MainControllerImpl implements MainController {
+public class SudokuGameHandlerImpl implements SudokuGameHandler {
     private static final int SUDOKU_SIZE = 9;
     private static final int SUDOKU_SQUARE_SIZE = 3;
     private static final int INITIAL_LINE = 0;
@@ -28,17 +28,21 @@ public class MainControllerImpl implements MainController {
     private static final String SEPARATOR = System.getProperty("file.separator");
     private static final String SAVE_PATH = System.getProperty("user.home") + SEPARATOR + ".SuDoKu" + SEPARATOR + "GameData" + SAVE_FORMAT;
     private static final String SETTINGS_PATH = System.getProperty("user.home") + SEPARATOR + ".SuDoKu" + SEPARATOR + "SettingsData" + SAVE_FORMAT;
-    private final String gridPath = "src" + SEPARATOR + "main" + SEPARATOR + "resources" + SEPARATOR;
+    private final String gridPath = "src" + SEPARATOR + "main" + SEPARATOR + "resources" + SEPARATOR + "sudokugrid" + SEPARATOR;
     private final Random rand = new Random();
     private SudokuLogic model;
     private Settings settings;
 
-    public MainControllerImpl() {
+    /**
+     * Setup the GameHandler.
+     */
+    public SudokuGameHandlerImpl() {
         setSettings();
+        System.out.print(previousGameExist() ? "true" : "false");
     }
 
     @Override
-    public void newGame(final Difficulty diff) throws IOException {
+    public final void newGame(final Difficulty diff) throws IOException {
         final String[] selected = selectSudoku(loadFromFile(selectPath(diff, gridPath).concat(FORMAT)));
         final int[] i1 = Stream.of(selected[INITIAL_LINE].split("")).mapToInt(Integer::parseInt).toArray();
         final int[] i2 = Stream.of(selected[SOLUTION_LINE].split("")).mapToInt(Integer::parseInt).toArray(); 
@@ -56,25 +60,35 @@ public class MainControllerImpl implements MainController {
         } catch (ClassNotFoundException | IOException e) {
             e.printStackTrace();
         }
-
-
     }
 
     @Override
-    public void saveGame() throws IOException {
+    public final void saveGame() throws IOException {
         final File file = new File(SAVE_PATH);
         saveFile(file, model);
         //saveSettings(); salvare al cambio delle impostazioni
     }
 
     @Override
-    public boolean previousFileExist(final String path) {
+    public final boolean previousGameExist() {
+        return previousFileExist(SAVE_PATH);
+    }
+
+    /**
+     * 
+     * @param path
+     * @return
+     */
+    private boolean previousFileExist(final String path) {
         final File file = new File(path);
         return file.exists();
     }
 
+    /**
+     * Setup the settings.
+     */
     private void setSettings() {
-        if (previousFileExist(SETTINGS_PATH)) {
+        if (!previousFileExist(SETTINGS_PATH)) {
             final File file = new File(SAVE_PATH);
             try (
                     ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(file))
@@ -89,31 +103,62 @@ public class MainControllerImpl implements MainController {
         }
     }
 
+    /**
+     * Save the actual settings.
+     */
     private void saveSettings() {
         final File file = new File(SETTINGS_PATH);
         saveFile(file, settings);
     }
 
+    /**
+     * Save object in a certain file.
+     * @param file File chosen
+     * @param obj Object to save
+     */
     private void saveFile(final File file, final Object obj) {
-        file.getParentFile().mkdirs();
-        try (
-          ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(file))
-        ) {
-            outputStream.writeObject(obj);
-        } catch (IOException e) {
-            e.printStackTrace();
+        if (file.getParentFile().mkdirs()) {
+            try (
+              ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(file))
+            ) {
+                outputStream.writeObject(obj);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 
+    /**
+     * Concat difficulty name with chosen path.
+     * @param diff Difficulty name to concat
+     * @param path Path to concat
+     * @return Final path
+     */
     private String selectPath(final Difficulty diff, final String path) {
         return path + diff.toString();
     }
 
+    /**
+     * Load all lines from a file.
+     * @param path Path of the file
+     * @return List of lines
+     * @throws IOException
+     */
     private List<String> loadFromFile(final String path) throws IOException {
         return new ArrayList<String>(Files.lines(Paths.get(path)).collect(Collectors.toList()));
     }
 
+    /**
+     * Select and split a random string of a list.
+     * @param list List o
+     * @return Splitted string into array 
+     */
     private String[] selectSudoku(final List<String> list) {
         return list.get(rand.nextInt(list.size() - 1)).split(SUDOKU_SEPARATOR);
+    }
+
+    @Override
+    public final Settings getSettings() {
+        return this.settings;
     }
 }
