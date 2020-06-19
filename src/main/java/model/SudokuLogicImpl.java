@@ -18,6 +18,13 @@ public class SudokuLogicImpl implements SudokuLogic {
     private final Map<Pair<Integer, Integer>, Optional<Integer>> initialGrid;
     private final Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> sudokuGrid;
 
+    /**
+     * Setup the Sudoku.
+     * @param initialGrid Initial grid
+     * @param solution Solution of Sudoku
+     * @param size Size of Sudoku
+     * @param squareSize SquareSize of Sudoku
+     */
     public SudokuLogicImpl(final int[] initialGrid, final int[] solution, final int size, final int squareSize) {
         this.sudokuGrid = new TreeMap<>(new PairComparator());
         this.initialGrid = new TreeMap<>(new PairComparator());
@@ -35,7 +42,7 @@ public class SudokuLogicImpl implements SudokuLogic {
     }
 
     @Override
-    public void hit(final int x, final int y, final int value) {
+    public final void hit(final int x, final int y, final int value) {
         if (!initialGrid.get(new Pair<>(x, y)).isPresent()) {
             sudokuGrid.put(new Pair<>(x, y), new Pair<>(Optional.of(value), checkRow(x, value) && checkColumn(y, value) && checkSquare(x, y, value)));
         }
@@ -43,12 +50,18 @@ public class SudokuLogicImpl implements SudokuLogic {
     }
 
     @Override
-    public void remove(final int x, final int y) {
+    public final void remove(final int x, final int y) {
         if (!initialGrid.get(new Pair<>(x, y)).isPresent()) {
             sudokuGrid.put(new Pair<>(x, y), new Pair<>(Optional.absent(), false));
         }
     }
 
+    /**
+     * Check if element is unique in row.
+     * @param x Row of the element
+     * @param value Value of the element
+     * @return if value is unique in row
+     */
     private boolean checkRow(final int x, final int value) {
         return !sudokuGrid.entrySet()
                          .stream()
@@ -56,6 +69,12 @@ public class SudokuLogicImpl implements SudokuLogic {
                          .anyMatch(m -> m.getValue().getKey().get().equals(value));
     }
 
+    /**
+     * Check if element is unique in column.
+     * @param y Column of the element
+     * @param value Value of the element
+     * @return if value is unique in column
+     */
     private boolean checkColumn(final int y, final int value) {
         return !sudokuGrid.entrySet()
                          .stream()
@@ -63,6 +82,13 @@ public class SudokuLogicImpl implements SudokuLogic {
                          .anyMatch(m -> m.getValue().getKey().get().equals(value));
     }
 
+    /**
+     * Check if element is unique in square.
+     * @param x Row of the element
+     * @param y Column of the element
+     * @param value Value of the element
+     * @return if value is unique in square
+     */
     private boolean checkSquare(final int x, final int y, final int value) {
         int subX = x - x % squareSize;
         int subY = y - y % squareSize;
@@ -74,7 +100,7 @@ public class SudokuLogicImpl implements SudokuLogic {
     }
 
     @Override
-    public boolean isDone() {
+    public final boolean isDone() {
         return sudokuGrid.entrySet()
                          .stream()
                          .map(e -> e.getValue().getValue())
@@ -82,35 +108,38 @@ public class SudokuLogicImpl implements SudokuLogic {
     }
 
     @Override
-    public Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> getValues() {
+    public final Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> getValues() {
         return Collections.unmodifiableMap(sudokuGrid);
     }
 
     @Override
-    public String[] getSolution() {
+    public final String[] getSolution() {
         return Arrays.stream(solution).mapToObj(Integer::toString).toArray(String[]::new);
     }
 
     @Override
-    public String[] getSudokuGrid() {
+    public final String[] getSudokuGrid() {
         return sudokuGrid.entrySet().stream().map(i -> i.getValue().getKey().or(EMPTY_VALUE)).map(String::valueOf).toArray(String[]::new);
     }
 
     @Override
-    public String[] getInitialGrid() {
+    public final String[] getInitialGrid() {
         return initialGrid.entrySet().stream().map(i -> i.getValue().or(EMPTY_VALUE)).map(String::valueOf).toArray(String[]::new);
     }
 
     @Override
-    public int getSize() {
+    public final int getSize() {
         return size;
     }
 
     @Override
-    public int getSquareSize() {
+    public final int getSquareSize() {
         return squareSize;
     }
 
+    /**
+     * Custom comparator for TreeMap.
+     */
     private static class PairComparator implements Comparator<Pair<Integer, Integer>>, Serializable {
 
             private static final long serialVersionUID = -1134203414355055727L;
