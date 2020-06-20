@@ -44,7 +44,7 @@ public interface SudokuLogic {
     /**
      * @return Current grid
      */
-    String[] getSudokuGrid();
+    int[] getSudokuGrid();
 
     /**
      * @return Solution of the grid
