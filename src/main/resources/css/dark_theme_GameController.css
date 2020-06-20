@@ -52,6 +52,10 @@
 	-fx-text-fill: white;
 }
 
+#buttonsBox{
+	-fx-spacing: 5;
+}
+
 .text-field{
 	-fx-padding: 5px;
 	-fx-pref-width: 100px;
@@ -69,6 +73,12 @@
 .text-field:focused{
         -fx-background-color: #7dafe8;
 	-fx-border-width: 2;
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
+}
+
+.text-field:initial{
+	-fx-background-color: #113660;
+	-fx-text-fill: white;
 	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
 }
 
@@ -99,3 +109,4 @@
 .text-field:right:bottom:focused{
 	-fx-background-color: #7dafe8;
 }
+

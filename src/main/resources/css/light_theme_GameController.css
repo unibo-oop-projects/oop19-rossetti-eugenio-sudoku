@@ -52,50 +52,62 @@
 	-fx-text-fill: white;
 }
 
+#buttonsBox{
+	-fx-spacing: 5;
+}
+
 .text-field{
 	-fx-padding: 5px;
 	-fx-pref-width: 100px;
-    	-fx-pref-height: 100px;
+   	-fx-pref-height: 100px;
 	-fx-alignment: center;
-        -fx-background-color: transparent;
+    -fx-background-color: transparent;
 	-fx-font-size: 15;	
 	-fx-font-weight: bold;
 	-fx-border-color:#113660;
-	-fx-text-fill: #113660;
+	-fx-text-fill: #3c87dd;
  	-fx-border-width: 1;
-	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:focused{
-        -fx-background-color: #7dafe8;
+        -fx-background-color: #FAFAD2;
 	-fx-border-width: 2;
-	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:right{
 	-fx-background-color: #edf2f7;
-	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:bottom{
 	-fx-background-color: #edf2f7;
-	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:right:bottom{
 	-fx-background-color: #edf2f7;
-	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.2) , 5, 0.0 , 0 , 1 );
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 
 .text-field:right:focused{
-	-fx-background-color: #7dafe8;
+	-fx-background-color: #FAFAD2;
 }
 
 .text-field:bottom:focused{
-	-fx-background-color: #7dafe8;
+	-fx-background-color: #FAFAD2;
 }
 
 .text-field:right:bottom:focused{
-	-fx-background-color: #7dafe8;
+	-fx-background-color: #FAFAD2;
+}
+
+.text-field:initial{
+	-fx-text-fill: #113660;
+}
+
+.text-field:error{
+	-fx-text-fill: #ff0000;
 }

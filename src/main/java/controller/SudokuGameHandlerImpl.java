@@ -1,11 +1,14 @@
 package controller;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -28,7 +31,7 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
     private static final String SEPARATOR = System.getProperty("file.separator");
     private static final String SAVE_PATH = System.getProperty("user.home") + SEPARATOR + ".SuDoKu" + SEPARATOR + "GameData" + SAVE_FORMAT;
     private static final String SETTINGS_PATH = System.getProperty("user.home") + SEPARATOR + ".SuDoKu" + SEPARATOR + "SettingsData" + SAVE_FORMAT;
-    private final String gridPath = "src" + SEPARATOR + "main" + SEPARATOR + "resources" + SEPARATOR + "sudokugrid" + SEPARATOR;
+    private final String gridPath = "/sudokugrid/";
     private final Random rand = new Random();
     private SudokuLogic model;
     private Settings settings;
@@ -37,8 +40,7 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
      * Setup the GameHandler.
      */
     public SudokuGameHandlerImpl() {
-        setSettings();
-        System.out.print(previousGameExist() ? "true" : "false");
+        resumeSettings();
     }
 
     @Override
@@ -57,6 +59,7 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
         ) {
             final SudokuLogic board = (SudokuLogic) inputStream.readObject();
             model = board;
+            inputStream.close();
         } catch (ClassNotFoundException | IOException e) {
             e.printStackTrace();
         }
@@ -66,7 +69,6 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
     public final void saveGame() throws IOException {
         final File file = new File(SAVE_PATH);
         saveFile(file, model);
-        //saveSettings(); salvare al cambio delle impostazioni
     }
 
     @Override
@@ -87,16 +89,17 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
     /**
      * Setup the settings.
      */
-    private void setSettings() {
-        if (!previousFileExist(SETTINGS_PATH)) {
-            final File file = new File(SAVE_PATH);
+    private void resumeSettings() {
+        if (previousFileExist(SETTINGS_PATH)) {
+            final File file = new File(SETTINGS_PATH);
             try (
-                    ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(file))
-                  ) {
-                      final Settings userSettings = (Settings) inputStream.readObject();
-                      settings = userSettings;
-                  } catch (ClassNotFoundException | IOException e) {
-                      e.printStackTrace();
+              ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(file))
+            ) {
+                final Settings userSettings = (Settings) inputStream.readObject();
+                settings = userSettings;
+                inputStream.close();
+            } catch (ClassNotFoundException | IOException e) {
+                e.printStackTrace();
                   }
         } else {
             settings = new SettingsImpl();
@@ -105,8 +108,9 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
 
     /**
      * Save the actual settings.
+     * @throws IOException 
      */
-    private void saveSettings() {
+    private void saveSettings() throws IOException {
         final File file = new File(SETTINGS_PATH);
         saveFile(file, settings);
     }
@@ -115,16 +119,17 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
      * Save object in a certain file.
      * @param file File chosen
      * @param obj Object to save
+     * @throws IOException 
      */
-    private void saveFile(final File file, final Object obj) {
-        if (file.getParentFile().mkdirs()) {
-            try (
-              ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(file))
-            ) {
-                outputStream.writeObject(obj);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+    private void saveFile(final File file, final Object obj) throws IOException {
+        file.getParentFile().mkdirs();
+        try (
+          ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(file))
+        ) {
+            outputStream.writeObject(obj);
+            outputStream.close();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
@@ -135,7 +140,7 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
      * @return Final path
      */
     private String selectPath(final Difficulty diff, final String path) {
-        return path + diff.toString();
+        return path + diff.toString().toLowerCase();
     }
 
     /**
@@ -143,9 +148,19 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
      * @param path Path of the file
      * @return List of lines
      * @throws IOException
+     * @throws URISyntaxException 
      */
     private List<String> loadFromFile(final String path) throws IOException {
-        return new ArrayList<String>(Files.lines(Paths.get(path)).collect(Collectors.toList()));
+        List<String> list = new ArrayList<String>();
+        try (
+          BufferedReader reader = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream(path)))
+        ) {
+            list = reader.lines().collect(Collectors.toList());
+            reader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+       return list;
     }
 
     /**
@@ -160,5 +175,10 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
     @Override
     public final Settings getSettings() {
         return this.settings;
+    }
+
+    @Override
+    public final SudokuLogic getLogic() {
+        return this.model;
     }
 }

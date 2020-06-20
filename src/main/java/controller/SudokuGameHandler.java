@@ -1,7 +1,9 @@
 package controller;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 
+import model.SudokuLogic;
 import utilities.Difficulty;
 
 public interface SudokuGameHandler {
@@ -10,8 +12,9 @@ public interface SudokuGameHandler {
      * Start a new game.
      * @param diff Difficulty of the game
      * @throws IOException
+     * @throws URISyntaxException 
      */
-    void newGame(Difficulty diff) throws IOException;
+    void newGame(Difficulty diff) throws IOException ;
 
     /**
      * Restart a previous game.
@@ -37,4 +40,5 @@ public interface SudokuGameHandler {
      */
     Settings getSettings();
 
+    SudokuLogic getLogic();
 }
