@@ -4,11 +4,11 @@
 
 .button{
 	-fx-background-color: transparent;
-	-fx-pref-height: 50px;
-    -fx-pref-width: 40px;	
-	-fx-border-color: white;
+	-fx-min-height: 50px;
+    -fx-min-width: 43px;	
+	-fx-border-color: edf2f7;
 	-fx-border-radius: 30;
-	-fx-text-fill: white;
+	-fx-text-fill: edf2f7;
  	-fx-border-width: 3;
 	-fx-font-size: 18;
 	-fx-background-insets: 0,1,2,0;
@@ -16,17 +16,19 @@
 }
 
 .button:hover{
-	-fx-background-color: white;	
+	-fx-background-color: edf2f7;	
 	-fx-font-weight: bold;
 	-fx-border-radius: 30;
 	-fx-background-radius: 30;
-	-fx-text-fill: white;
+	-fx-text-fill: #113660;
 }
 
 #deleteBtn{
 	-fx-border-width: 3;
-	-fx-border-color: white;
-	-fx-background-size: 30px 20px;
+	-fx-border-color: transparent;
+	-fx-min-height: 50px;
+    -fx-min-width: 50px;
+	-fx-background-size: 50px 50px;
 	-fx-background-color: transparent;
     -fx-background-repeat: no-repeat;
     -fx-background-position: center;
@@ -41,12 +43,12 @@
 	-fx-background-color: transparent;
 	-fx-border-radius: 30;
 	-fx-border-width: 3;
-	-fx-border-color: white;
-	-fx-text-fill: white;
+	-fx-border-color: edf2f7;
+	-fx-text-fill: edf2f7;
 }
 
 #exitBtn:hover{
-	-fx-background-color: #113660;	
+	-fx-background-color: edf2f7;	
 	-fx-background-radius: 30;
 	-fx-border-width: 3;
 	-fx-text-fill: #113660;
@@ -61,20 +63,21 @@
 	-fx-pref-width: 100px;
    	-fx-pref-height: 100px;
 	-fx-alignment: center;
-    -fx-background-color: transparent;
+    -fx-background-color: edf2f7;
 	-fx-font-size: 15;	
 	-fx-font-weight: bold;
-	-fx-border-color: white;
-	-fx-text-fill: white;
+	-fx-border-color:white;
+	-fx-text-fill: #3c87dd;
  	-fx-border-width: 1;
-	-fx-effect: dropshadow( three-pass-box , rgba(255,255,255,0.1) , 5, 0.0 , 0 , 1 );
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:focused{
 	-fx-background-color: #FAFAD2;
+	-fx-border-color: #1bb11b;
 	-fx-border-width: 2;
 	-fx-text-fill: #3c87dd;
-	-fx-effect: dropshadow( three-pass-box , rgba(255,255,255,0.1) , 5, 0.0 , 0 , 1 );
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:error{
@@ -86,21 +89,18 @@
 }
 
 .text-field:right{
-	-fx-text-fill: #3c87dd;
-	-fx-background-color: #174982;
-	-fx-effect: dropshadow( three-pass-box , rgba(255,255,255,0.1) , 5, 0.0 , 0 , 1 );
+	-fx-background-color: #b9ccdf;
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:bottom{
-	-fx-text-fill: #3c87dd;
-	-fx-background-color: #174982;
-	-fx-effect: dropshadow( three-pass-box , rgba(255,255,255,0.1) , 5, 0.0 , 0 , 1 );
+	-fx-background-color: #b9ccdf;
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 .text-field:right:bottom{
-	-fx-text-fill: #3c87dd;
-	-fx-background-color: #174982;
-	-fx-effect: dropshadow( three-pass-box , rgba(255,255,255,0.1) , 5, 0.0 , 0 , 1 );
+	-fx-background-color: #b9ccdf;
+	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 
@@ -116,12 +116,12 @@
 	-fx-background-color: #FAFAD2;
 }
 
-.text-field:initial{
-	-fx-text-fill: #FAFAD2;
+.text-field#initial{
+	-fx-text-fill: #113660;
 }
 
 .text-field:focused:samevalue{
-	-fx-text-fill: white;
+	-fx-text-fill: #113660;
 }
 
 .text-field:samevalue{
@@ -134,17 +134,17 @@
 	-fx-text-fill: #3c87dd;
 }
 
-.text-field:initial:samevalue{
-	-fx-background-color:white;
+.text-field#initial:samevalue{
+	-fx-background-color:#113660;
 	-fx-text-fill: #FAFAD2;
 }
 .text-field:error:samevalue{
-	-fx-background-color:white;
+	-fx-background-color:#113660;
 	-fx-text-fill: #ff0000;
 }
 
-.text-field:initial:samevalue:focused{
-	-fx-background-color:white;
+.text-field#initial:samevalue:focused{
+	-fx-background-color:#113660;
 	-fx-text-fill: #FAFAD2;
 }
 .text-field:error:samevalue:focused{
@@ -155,4 +155,5 @@
 .text-field:highlight{
 	-fx-background-color:#FAFAD2;
 }
+
 
