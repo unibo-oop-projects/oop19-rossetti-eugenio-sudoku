@@ -11,38 +11,21 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
 import utilities.Difficulty;
 import utilities.Scenes;
 
-public class HomeControllerImpl implements SceneController, HomeController {
+public class HomeControllerImpl implements SceneController {
 
-    @FXML
-    private AnchorPane root;
+    private View view;
+    private SudokuGameHandler handler;
+    private ObservableList<Difficulty> options = FXCollections.observableArrayList(Stream.of(Difficulty.values())
+                                                                                         .collect(Collectors.toList()));
 
     @FXML
     private ComboBox<Difficulty> cmbBox;
 
     @FXML
-    private Button newGameBtn;
-
-    @FXML
     private Button resumeGameBtn;
-
-    @FXML
-    private ImageView homeImage;
-
-    @FXML
-    private Button settingsBtn;
-
-    private View view;
-    private SudokuGameHandler handler;
-    //private String selectedDifficulty;
-    //private boolean resumeGameIsPresent;
-    private ObservableList<Difficulty> options = FXCollections.observableArrayList(Stream.of(Difficulty.values())
-                                                                                     //.map(e -> e.toString())
-                                                                                     .collect(Collectors.toList()));
 
     @FXML
     private void initialize() {
@@ -77,20 +60,12 @@ public class HomeControllerImpl implements SceneController, HomeController {
     @Override
     public final void setSudokuGameHandler(final SudokuGameHandler handler) {
         this.handler = handler;
+        resumeGameBtn.setDisable(!handler.previousGameExist());
+
     }
 
     @Override
     public final void setView(final View view) {
         this.view = view;
-    }
-
-    @Override
-    public final void setSettings() {
-        //this.handler = handler;
-    }
-
-    @Override
-    public final void setResumeBtn() {
-        resumeGameBtn.setDisable(!handler.previousGameExist());
     }
 }
