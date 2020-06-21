@@ -1,18 +1,18 @@
 .root{
-        -fx-background-color: white;
+    -fx-background-color: white;
 }
 
 .button{
 	-fx-background-color: transparent;
 	-fx-pref-height: 50px;
-    	-fx-pref-width: 40px;	
+    -fx-pref-width: 40px;	
 	-fx-border-color:#113660;
 	-fx-border-radius: 30;
 	-fx-text-fill: #113660;
  	-fx-border-width: 3;
 	-fx-font-size: 18;
 	-fx-background-insets: 0,1,2,0;
-        -fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
+    -fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
 }
 
 .button:hover{
@@ -28,13 +28,13 @@
 	-fx-border-color: #113660;
 	-fx-background-size: 30px 20px;
 	-fx-background-color: transparent;
-        -fx-background-repeat: no-repeat;
-        -fx-background-position: center;
-        -fx-background-image: url(../images/light/delete_light_icon.png);
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-background-image: url(../images/light/delete_icon.png);
 }
 
 #deleteBtn:hover{
-	-fx-background-image: url(../images/light/delete_light_hover_icon.png);
+	-fx-background-image: url(../images/light/delete_hover_icon.png);
 }
 
 #exitBtn{
@@ -71,9 +71,18 @@
 }
 
 .text-field:focused{
-        -fx-background-color: #FAFAD2;
+	-fx-background-color: #FAFAD2;
 	-fx-border-width: 2;
+	-fx-text-fill: #3c87dd;
 	-fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.1) , 5, 0.0 , 0 , 1 );
+}
+
+.text-field:error{
+	-fx-text-fill: #ff0000;
+}
+
+.text-field:error:focused{
+	-fx-text-fill: #ff0000;
 }
 
 .text-field:right{
@@ -104,10 +113,43 @@
 	-fx-background-color: #FAFAD2;
 }
 
-.text-field:initial{
+.text-field#initial{
 	-fx-text-fill: #113660;
 }
 
-.text-field:error{
+.text-field:focused:samevalue{
+	-fx-text-fill: #113660;
+}
+
+.text-field:samevalue{
+	-fx-background-color:#113660;
+	-fx-text-fill: #3c87dd;
+}
+
+.text-field:samevalue:focused{
+	-fx-background-color: #FAFAD2;
+	-fx-text-fill: #3c87dd;
+}
+
+.text-field#initial:samevalue{
+	-fx-background-color:#113660;
+	-fx-text-fill: #FAFAD2;
+}
+.text-field:error:samevalue{
+	-fx-background-color:#113660;
 	-fx-text-fill: #ff0000;
 }
+
+.text-field#initial:samevalue:focused{
+	-fx-background-color:#113660;
+	-fx-text-fill: #FAFAD2;
+}
+.text-field:error:samevalue:focused{
+	-fx-background-color:#FAFAD2;
+	-fx-text-fill: #ff0000;
+}
+
+.text-field:highlight{
+	-fx-background-color:#FAFAD2;
+}
+
