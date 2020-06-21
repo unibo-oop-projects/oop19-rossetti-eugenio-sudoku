@@ -1,8 +1,6 @@
 package controller;
 
 import java.io.IOException;
-import java.net.URISyntaxException;
-
 import model.SudokuLogic;
 import utilities.Difficulty;
 
@@ -45,11 +43,4 @@ public interface SudokuGameHandler {
      * @return
      */
     SudokuLogic getLogic();
-
-    /*
-    int getSize();
-    int getSquareSize();
-    int[] getInitialGrid();
-    void setValue(int x, int y, int value);
-    */
 }
