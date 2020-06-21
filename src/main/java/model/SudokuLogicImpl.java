@@ -1,15 +1,11 @@
 package model;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.stream.Collectors;
-
 import javafx.util.Pair;
 import com.google.common.base.Optional;
 
@@ -20,8 +16,9 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
     private final int size;
     private final int squareSize;
     private final int[] solution;
-    private Map<Pair<Integer, Integer>, Optional<Integer>> initialGrid;
-    private Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> sudokuGrid;
+    private final Map<Pair<Integer, Integer>, Optional<Integer>> initialGrid;
+    private final Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> sudokuGrid;
+
     /**
      * Setup the Sudoku.
      * @param initialGrid Initial grid
@@ -47,7 +44,7 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
 
     @Override
     public final void hit(final int x, final int y, final int value) {
-        Pair<Integer, Integer> p = new Pair<>(x, y);
+        final Pair<Integer, Integer> p = new Pair<>(x, y);
         if (!initialGrid.get(p).isPresent()) {
             sudokuGrid.put(p, new Pair<>(Optional.of(value), checkRow(x, value) && checkColumn(y, value) && checkSquare(x, y, value)));
         }
@@ -68,13 +65,6 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
      * @return if value is unique in row
      */
     private boolean checkRow(final int x, final int value) {
-        List<Pair<Integer,Integer>> list = sudokuGrid.entrySet()
-                                                      .stream()
-                                                      .filter(r -> r.getKey().getKey().equals(x))
-                                                      .filter(m -> m.getValue().getKey().isPresent())
-                                                      .filter(m -> m.getValue().getKey().get().equals(value))
-                                                      .map(i -> i.getKey())
-                                                      .collect(Collectors.toList());
         return !sudokuGrid.entrySet()
                          .stream()
                          .filter(r -> r.getKey().getKey().equals(x))
@@ -104,8 +94,8 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
      * @return if value is unique in square
      */
     private boolean checkSquare(final int x, final int y, final int value) {
-        int subX = x - x % squareSize;
-        int subY = y - y % squareSize;
+        final int subX = x - x % squareSize;
+        final int subY = y - y % squareSize;
         return !sudokuGrid.entrySet()
                          .stream()
                          .filter(r -> r.getKey().getKey() >= subX && r.getKey().getKey() < (subX + squareSize))
@@ -136,17 +126,7 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
     public final int[] getSudokuGrid() {
         return sudokuGrid.entrySet().stream().map(i -> i.getValue().getKey().or(EMPTY_VALUE)).mapToInt(x -> x).toArray();
     }
-    /*
-    @Override
-    public final Pair<String, Boolean> getCell(final Pair<Integer, Integer> pos) {
-        //return sudokuGrid.get(pos);
-        //return new Pair<Optional<Integer>, Boolean>(initialGrid.get(pos), true);
-        System.out.print(sudokuGrid.entrySet().stream().map(i -> i.getValue().getKey().or(EMPTY_VALUE)).map(String::valueOf).collect(Collectors.toList()));
-        System.out.println(pos.toString());
-        System.out.println(sudokuGrid.get(new Pair<>(pos.getKey(), pos.getValue())).getKey().toString());
-        return new Pair<String, Boolean>(sudokuGrid.get(pos).getKey().or(EMPTY_VALUE).toString(), true);
-    }
-     */
+
     @Override
     public final String[] getInitialGrid() {
         return initialGrid.entrySet().stream().map(i -> i.getValue().or(EMPTY_VALUE)).map(String::valueOf).toArray(String[]::new);

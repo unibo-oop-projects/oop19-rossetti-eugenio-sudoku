@@ -25,11 +25,12 @@ public enum Theme {
         this.name = name;
     }
 
-    public String toString() {
-        return this.name;
-    }
-
     public String getCss(final Scenes scene) {
         return PATH + name + scene.toString() + FORMAT;
+    }
+
+    @Override
+    public String toString() {
+        return this.name;
     }
 }
