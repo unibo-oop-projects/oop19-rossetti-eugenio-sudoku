@@ -8,9 +8,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.net.URISyntaxException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -30,8 +27,7 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
     private static final String SAVE_FORMAT = ".obj";
     private static final String SEPARATOR = System.getProperty("file.separator");
     private static final String SAVE_PATH = System.getProperty("user.home") + SEPARATOR + ".SuDoKu" + SEPARATOR + "GameData" + SAVE_FORMAT;
-    private static final String SETTINGS_PATH = System.getProperty("user.home") + SEPARATOR + ".SuDoKu" + SEPARATOR + "SettingsData" + SAVE_FORMAT;
-    private final String gridPath = "/sudokugrid/";
+    private static final String GRID_PATH = "/sudokugrid/";
     private final Random rand = new Random();
     private SudokuLogic model;
     private Settings settings;
@@ -40,12 +36,12 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
      * Setup the GameHandler.
      */
     public SudokuGameHandlerImpl() {
-        resumeSettings();
+        settings = new SettingsImpl();
     }
 
     @Override
     public final void newGame(final Difficulty diff) throws IOException {
-        final String[] selected = selectSudoku(loadFromFile(selectPath(diff, gridPath).concat(FORMAT)));
+        final String[] selected = selectSudoku(loadFromFile(selectPath(diff, GRID_PATH).concat(FORMAT)));
         final int[] i1 = Stream.of(selected[INITIAL_LINE].split("")).mapToInt(Integer::parseInt).toArray();
         final int[] i2 = Stream.of(selected[SOLUTION_LINE].split("")).mapToInt(Integer::parseInt).toArray(); 
         model = new SudokuLogicImpl(i1, i2, SUDOKU_SIZE, SUDOKU_SQUARE_SIZE);
@@ -73,46 +69,18 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
 
     @Override
     public final boolean previousGameExist() {
-        return previousFileExist(SAVE_PATH);
-    }
-
-    /**
-     * 
-     * @param path
-     * @return
-     */
-    private boolean previousFileExist(final String path) {
-        final File file = new File(path);
+        final File file = new File(SAVE_PATH);
         return file.exists();
     }
 
-    /**
-     * Setup the settings.
-     */
-    private void resumeSettings() {
-        if (previousFileExist(SETTINGS_PATH)) {
-            final File file = new File(SETTINGS_PATH);
-            try (
-              ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(file))
-            ) {
-                final Settings userSettings = (Settings) inputStream.readObject();
-                settings = userSettings;
-                inputStream.close();
-            } catch (ClassNotFoundException | IOException e) {
-                e.printStackTrace();
-                  }
-        } else {
-            settings = new SettingsImpl();
-        }
+    @Override
+    public final Settings getSettings() {
+        return this.settings;
     }
 
-    /**
-     * Save the actual settings.
-     * @throws IOException 
-     */
-    private void saveSettings() throws IOException {
-        final File file = new File(SETTINGS_PATH);
-        saveFile(file, settings);
+    @Override
+    public final SudokuLogic getLogic() {
+        return this.model;
     }
 
     /**
@@ -122,14 +90,15 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
      * @throws IOException 
      */
     private void saveFile(final File file, final Object obj) throws IOException {
-        file.getParentFile().mkdirs();
-        try (
-          ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(file))
-        ) {
-            outputStream.writeObject(obj);
-            outputStream.close();
-        } catch (IOException e) {
-            e.printStackTrace();
+        if (file.getParentFile().mkdirs() || file.exists()) {
+            try (
+              ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(file))
+            ) {
+                outputStream.writeObject(obj);
+                outputStream.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -170,15 +139,5 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
      */
     private String[] selectSudoku(final List<String> list) {
         return list.get(rand.nextInt(list.size() - 1)).split(SUDOKU_SEPARATOR);
-    }
-
-    @Override
-    public final Settings getSettings() {
-        return this.settings;
-    }
-
-    @Override
-    public final SudokuLogic getLogic() {
-        return this.model;
     }
 }

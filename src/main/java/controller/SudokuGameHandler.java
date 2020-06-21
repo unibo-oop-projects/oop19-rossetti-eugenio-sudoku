@@ -14,7 +14,7 @@ public interface SudokuGameHandler {
      * @throws IOException
      * @throws URISyntaxException 
      */
-    void newGame(Difficulty diff) throws IOException ;
+    void newGame(Difficulty diff) throws IOException;
 
     /**
      * Restart a previous game.
@@ -36,9 +36,20 @@ public interface SudokuGameHandler {
 
     /**
      * 
-     * @return
+     * @return currentSettings
      */
     Settings getSettings();
 
+    /**
+     * 
+     * @return
+     */
     SudokuLogic getLogic();
+
+    /*
+    int getSize();
+    int getSquareSize();
+    int[] getInitialGrid();
+    void setValue(int x, int y, int value);
+    */
 }

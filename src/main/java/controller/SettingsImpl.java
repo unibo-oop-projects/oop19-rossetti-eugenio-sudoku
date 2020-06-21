@@ -4,7 +4,6 @@ import utilities.Theme;
 
 public class SettingsImpl implements Settings {
 
-    
     private Theme theme;
     private boolean darkTheme;
     private boolean assists;
@@ -20,7 +19,7 @@ public class SettingsImpl implements Settings {
 
 
     @Override
-    public final boolean isAssistsOn() {
+    public final boolean assistsOn() {
         return assists;
     }
 
@@ -44,7 +43,7 @@ public class SettingsImpl implements Settings {
 
 
     @Override
-    public Theme getTheme() {
+    public final Theme getTheme() {
         return theme;
     }
 }

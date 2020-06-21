@@ -24,7 +24,7 @@ public interface Settings {
      * Check if assists are enabled.
      * @return if assists are On
      */
-    boolean isAssistsOn();
+    boolean assistsOn();
 
     /**
      * Enabled the assists.
