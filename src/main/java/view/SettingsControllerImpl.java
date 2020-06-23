@@ -19,7 +19,6 @@ public class SettingsControllerImpl implements SceneController {
     private ToggleButton assistsBtn;
 
     private View view;
-    private SudokuGameHandler handler; 
     private Settings settings;
 
     @FXML
@@ -60,8 +59,7 @@ public class SettingsControllerImpl implements SceneController {
 
     @Override
     public final void setSudokuGameHandler(final SudokuGameHandler handler) {
-        this.handler = handler;
-        this.settings = this.handler.getSettings();
+        this.settings = handler.getSettings();
         darkThemeBtn.setSelected(settings.isDarkThemeOn());
         darkThemeBtn.setText(darkThemeBtn.isSelected() ? ON : OFF);
         assistsBtn.setSelected(settings.assistsOn());

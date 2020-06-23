@@ -34,10 +34,10 @@ public enum Scenes {
     }
 
     public FXMLLoader getLoader() throws IOException {
-        FXMLLoader root = new FXMLLoader(ClassLoader.getSystemResource(PATH + name + FORMAT));
-        return root;
+        return new FXMLLoader(ClassLoader.getSystemResource(PATH + name + FORMAT));
     }
 
+    @Override
     public String toString() {
         return this.name;
     }

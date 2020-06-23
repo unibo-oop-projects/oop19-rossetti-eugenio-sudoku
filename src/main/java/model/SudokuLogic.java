@@ -1,6 +1,6 @@
 package model;
 
-import java.util.Map;
+import java.util.List;
 import javafx.util.Pair;
 import com.google.common.base.Optional;
 
@@ -34,22 +34,12 @@ public interface SudokuLogic {
     /**
      * @return The status of the board
      */
-    Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> getValues();
+    List<Pair<Optional<Integer>, Boolean>> getValues();
 
     /**
      * @return Initial grid
      */
     String[] getInitialGrid();
-
-    /**
-     * @return Current grid
-     */
-    int[] getSudokuGrid();
-
-    /**
-     * @return Solution of the grid
-     */
-    String[] getSolution();
 
     /**
      * @return Size of the grid

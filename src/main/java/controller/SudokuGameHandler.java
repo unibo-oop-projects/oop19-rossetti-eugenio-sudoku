@@ -34,6 +34,20 @@ public interface SudokuGameHandler {
 
     /**
      * 
+     * @param x
+     * @param y
+     * @param value
+     */
+    void hitCell(int x, int y, int value);
+
+    /**
+     * 
+     * @param x
+     * @param y
+     */
+    void removeCell(int x, int y);
+    /**
+     * 
      * @return currentSettings
      */
     Settings getSettings();

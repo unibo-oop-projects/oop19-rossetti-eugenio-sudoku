@@ -10,12 +10,15 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import model.SudokuLogic;
 import model.SudokuLogicImpl;
 import utilities.Difficulty;
+import utilities.Scenes;
+import view.View;
 
 public class SudokuGameHandlerImpl implements SudokuGameHandler {
     private static final int SUDOKU_SIZE = 9;
@@ -29,14 +32,17 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
     private static final String SAVE_PATH = System.getProperty("user.home") + SEPARATOR + ".SuDoKu" + SEPARATOR + "GameData" + SAVE_FORMAT;
     private static final String GRID_PATH = "/sudokugrid/";
     private final Random rand = new Random();
+    private final Settings settings;
+    private final View view;
     private SudokuLogic model;
-    private Settings settings;
 
     /**
-     * Setup the GameHandler.
+     * 
+     * @param view
      */
-    public SudokuGameHandlerImpl() {
-        settings = new SettingsImpl();
+    public SudokuGameHandlerImpl(final View view) {
+        this.settings = new SettingsImpl();
+        this.view = view;
     }
 
     @Override
@@ -44,7 +50,8 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
         final String[] selected = selectSudoku(loadFromFile(selectPath(diff, GRID_PATH).concat(FORMAT)));
         final int[] i1 = Stream.of(selected[INITIAL_LINE].split("")).mapToInt(Integer::parseInt).toArray();
         final int[] i2 = Stream.of(selected[SOLUTION_LINE].split("")).mapToInt(Integer::parseInt).toArray(); 
-        model = new SudokuLogicImpl(i1, i2, SUDOKU_SIZE, SUDOKU_SQUARE_SIZE);
+        this.model = new SudokuLogicImpl(i1, i2, SUDOKU_SIZE, SUDOKU_SQUARE_SIZE);
+        this.view.setScene(Scenes.GAME);
     }
 
     @Override
@@ -59,6 +66,9 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
         } catch (ClassNotFoundException | IOException e) {
             e.printStackTrace();
         }
+        this.view.setScene(Scenes.GAME);
+        this.view.boardUpdate(this.model.getValues());
+
     }
 
     @Override
@@ -73,6 +83,17 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
         return file.exists();
     }
 
+    @Override
+    public final void hitCell(final int x, final int y, final int value) {
+        this.model.hit(x, y, value);
+        this.view.boardUpdate(this.model.getValues());
+    }
+
+    @Override
+    public final void removeCell(final int x, final int y) {
+        this.model.remove(x, y);
+        this.view.boardUpdate(this.model.getValues());
+    }
     @Override
     public final Settings getSettings() {
         return this.settings;
@@ -109,7 +130,7 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
      * @return Final path
      */
     private String selectPath(final Difficulty diff, final String path) {
-        return path + diff.toString().toLowerCase();
+        return path + diff.toString().toLowerCase(Locale.ENGLISH);
     }
 
     /**
@@ -120,7 +141,7 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
      * @throws URISyntaxException 
      */
     private List<String> loadFromFile(final String path) throws IOException {
-        List<String> list = new ArrayList<String>();
+        List<String> list = new ArrayList<>();
         try (
           BufferedReader reader = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream(path)))
         ) {
@@ -140,4 +161,6 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
     private String[] selectSudoku(final List<String> list) {
         return list.get(rand.nextInt(list.size() - 1)).split(SUDOKU_SEPARATOR);
     }
+
+
 }

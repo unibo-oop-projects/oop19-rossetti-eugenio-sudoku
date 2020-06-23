@@ -18,7 +18,7 @@ public class HomeControllerImpl implements SceneController {
 
     private View view;
     private SudokuGameHandler handler;
-    private ObservableList<Difficulty> options = FXCollections.observableArrayList(Stream.of(Difficulty.values())
+    private final ObservableList<Difficulty> options = FXCollections.observableArrayList(Stream.of(Difficulty.values())
                                                                                          .collect(Collectors.toList()));
 
     @FXML
@@ -28,7 +28,7 @@ public class HomeControllerImpl implements SceneController {
     private Button resumeGameBtn;
 
     @FXML
-    private void initialize() {
+    public final void initialize() {
         cmbBox.setItems(options);
     }
 
@@ -41,7 +41,6 @@ public class HomeControllerImpl implements SceneController {
             alert.showAndWait();
         } else {
             handler.newGame(cmbBox.getSelectionModel().getSelectedItem());
-            view.setScene(Scenes.GAME);
         }
     }
 
@@ -49,7 +48,6 @@ public class HomeControllerImpl implements SceneController {
     @FXML
     public final void resumeGameBtn() throws IOException {
         handler.resumeGame();
-        view.setScene(Scenes.GAME);
     }
 
     @FXML

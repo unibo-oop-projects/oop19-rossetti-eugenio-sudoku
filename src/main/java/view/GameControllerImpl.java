@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import com.google.common.base.Optional;
 import java.util.List;
-import controller.Settings;
 import controller.SudokuGameHandler;
 import javafx.css.PseudoClass;
 import javafx.event.Event;
@@ -22,10 +21,9 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.util.Pair;
-import model.SudokuLogic;
 import utilities.Scenes;
 
-public class GameControllerImpl implements SceneController {
+public class GameControllerImpl implements GameController {
 
     private static final String EMPTY_CELL = "";
     private static final String EMPTY = "0";
@@ -44,8 +42,6 @@ public class GameControllerImpl implements SceneController {
     private Map<TextField, Pair<Integer, Integer>> positionGrid;
     private View view;
     private SudokuGameHandler handler;
-    private SudokuLogic logic;
-    private Settings settings;
 
     @FXML
     private GridPane sudokuGrid;
@@ -64,7 +60,7 @@ public class GameControllerImpl implements SceneController {
     }
 
     @FXML
-    private void initialize() {
+    public final void initialize() {
         this.delete = new Button();
         this.delete.setId("deleteBtn");
         this.buttonsBox.getChildren().add(delete);
@@ -78,7 +74,6 @@ public class GameControllerImpl implements SceneController {
         this.positionGrid = new HashMap<>();
         this.setDeleteButton();
         this.setTextFields();
-        this.viewUpdate();
     }
 
     /**
@@ -93,23 +88,15 @@ public class GameControllerImpl implements SceneController {
         return s;
     }
 
-    /**
-     * 
-     */
-    private void viewUpdate() {
-            final Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> map = logic.getValues();
-            final List<Pair<Optional<Integer>, Boolean>> list = map.entrySet()
-                                                                   .stream()
-                                                                   .map(e -> e.getValue())
-                                                                   .collect(Collectors.toList());
+    @Override
+    public final void viewUpdate(final List<Pair<Optional<Integer>, Boolean>> list) {
             for (int i = 0; i < list.size(); i++) {
                 this.textFieldList.get(i).setText(checkStringValue(String.valueOf(list.get(i).getKey().or(0))));
-                if (this.settings.assistsOn()) {
+                if (this.handler.getSettings().assistsOn()) {
                     this.showErrors(textFieldList.get(i), list.get(i).getValue());
-                    this.highlightSameDigits(textFieldList.get(i));
                 }
             }
-            if (this.logic.isDone()) {
+            if (this.handler.getLogic().isDone()) {
                 final Alert alert = new Alert(AlertType.CONFIRMATION, "You WON!", ButtonType.OK);
                 alert.showAndWait();
                 this.view.setScene(Scenes.HOME);
@@ -127,47 +114,29 @@ public class GameControllerImpl implements SceneController {
 
     /**
      * 
-     * @param field
      */
-    private void highlightSameDigits(final TextField field) {
+    private void highlightSameDigits() {
         if (this.selectedTextField != null) {
-            if (!this.selectedTextField.getText().isBlank() && field.getText().equals(this.selectedTextField.getText())) {
-                field.pseudoClassStateChanged(samevalue, true);
-                } else {
-                    field.pseudoClassStateChanged(samevalue, false);
+            for (final TextField field: textFieldList) {
+                if (!this.selectedTextField.getText().isBlank() && field.getText().equals(this.selectedTextField.getText())) {
+                    field.pseudoClassStateChanged(samevalue, true);
+                    } else {
+                        field.pseudoClassStateChanged(samevalue, false);
+                }
             }
         }
     }
 
-    /**
-     * 
-     * @param value
-     */
-    private void setInputButtons(final int value) {
-        final Button numBtn = new Button(String.valueOf(value + 1));
-        this.buttonsBox.getChildren().add(numBtn);
-        numBtn.setOnAction(e -> {
-            if (this.selectedTextField != null && this.selectedTextField.getText().isBlank()) {
-                final Button bt = (Button) e.getSource();
-                if (!bt.getText().equals(this.selectedTextField.getText())) {
-                    final Pair<Integer, Integer> pair = this.positionGrid.get(this.selectedTextField);
-                    this.logic.hit(pair.getKey(), pair.getValue(), Integer.parseInt(bt.getText().isBlank() ? EMPTY : bt.getText()));
-                    this.selectedTextField = null;
-                    this.deselectPseudoClass(highlight);
-                    this.viewUpdate();
-                }
-            }
-        });
-    }
+
 
     /**
      * 
      */
     private void setTextFields() {
-        final String[] initialgrid = logic.getInitialGrid();
+        final String[] initialgrid = this.handler.getLogic().getInitialGrid();
         int i = 0;
-        for (int r = 0; r <  this.logic.getSize(); r++) {
-            for (int c = 0; c < this.logic.getSize(); c++) {
+        for (int r = 0; r <  this.handler.getLogic().getSize(); r++) {
+            for (int c = 0; c < this.handler.getLogic().getSize(); c++) {
                 final TextField field = new TextField();
                 field.setText(this.checkStringValue(initialgrid[i]));
                 i++;
@@ -184,13 +153,13 @@ public class GameControllerImpl implements SceneController {
                     @Override
                     public void handle(final Event e) {
                         selectedTextField = (TextField) e.getSource();
-                        if (settings.assistsOn()) {
+                        if (handler.getSettings().assistsOn()) {
                             if (selectedTextField.getId().equals("notInitial")) {
                                 allHighlights(selectedTextField);
                             } else {
                                 deselectPseudoClass(highlight);
                             }
-                            viewUpdate();
+                            highlightSameDigits();
                         }
                     }
                 });
@@ -204,18 +173,45 @@ public class GameControllerImpl implements SceneController {
 
     /**
      * 
+     * @param value
+     */
+    private void setInputButtons(final int value) {
+        final Button numBtn = new Button(String.valueOf(value + 1));
+        this.buttonsBox.getChildren().add(numBtn);
+        numBtn.setOnAction(e -> {
+            if (this.selectedTextField != null && this.selectedTextField.getText().isBlank()) {
+                final Button bt = (Button) e.getSource();
+                if (!bt.getText().equals(this.selectedTextField.getText())) {
+                    final Pair<Integer, Integer> pair = this.positionGrid.get(this.selectedTextField);
+                    this.handler.hitCell(pair.getKey(), pair.getValue(), Integer.parseInt(bt.getText().isBlank() ? EMPTY : bt.getText()));
+                    this.selectedTextField = null;
+                    this.deselectPseudoClass(highlight);
+                }
+            }
+        });
+    }
+
+    /**
+     * 
      */
     private void setDeleteButton() {
         this.delete.setOnAction(e -> {
             if (selectedTextField != null) {
                 final Pair<Integer, Integer> pair = this.positionGrid.get(selectedTextField);
-                this.logic.remove(pair.getKey(), pair.getValue());
+                this.handler.removeCell(pair.getKey(), pair.getValue());
                 this.selectedTextField = null;
                 this.deselectPseudoClass(highlight);
                 this.deselectPseudoClass(samevalue);
-                this.viewUpdate();
             }
         });
+    }
+
+    /**
+     * 
+     * @param name
+     */
+    private void deselectPseudoClass(final PseudoClass name) {
+        this.textFieldList.forEach(elem -> elem.pseudoClassStateChanged(name, false));
     }
     /**
      * 
@@ -230,9 +226,6 @@ public class GameControllerImpl implements SceneController {
         this.highlightSameSquare(row, col);
     }
 
-    private void deselectPseudoClass(final PseudoClass name) {
-        this.textFieldList.forEach(elem -> elem.pseudoClassStateChanged(name, false));
-    }
     /**
      * 
      * @param row
@@ -265,12 +258,12 @@ public class GameControllerImpl implements SceneController {
      * @param col
      */
     private void highlightSameSquare(final int row, final int col) {
-        final int subRow = row - row % logic.getSquareSize();
-        final int subCol = col - col % logic.getSquareSize();
+        final int subRow = row - row % this.handler.getLogic().getSquareSize();
+        final int subCol = col - col % this.handler.getLogic().getSquareSize();
         this.positionGrid.entrySet()
                          .stream()
-                         .filter(r -> r.getValue().getKey() >= subRow && r.getValue().getKey() < (subRow + logic.getSquareSize()))
-                         .filter(c -> c.getValue().getValue() >= subCol && c.getValue().getValue() < (subCol + logic.getSquareSize()))
+                         .filter(r -> r.getValue().getKey() >= subRow && r.getValue().getKey() < (subRow + this.handler.getLogic().getSquareSize()))
+                         .filter(c -> c.getValue().getValue() >= subCol && c.getValue().getValue() < (subCol + this.handler.getLogic().getSquareSize()))
                          .map(e -> e.getKey())
                          .collect(Collectors.toList())
                          .forEach(elem -> elem.pseudoClassStateChanged(highlight, true));
@@ -279,8 +272,6 @@ public class GameControllerImpl implements SceneController {
     @Override
     public final void setSudokuGameHandler(final SudokuGameHandler handler) {
         this.handler = handler;
-        this.logic = handler.getLogic();
-        this.settings = handler.getSettings();
         this.buildGrid();
     }
 

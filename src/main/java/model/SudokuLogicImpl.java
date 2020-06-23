@@ -1,11 +1,12 @@
 package model;
 
 import java.io.Serializable;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
+
 import javafx.util.Pair;
 import com.google.common.base.Optional;
 
@@ -15,7 +16,7 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
     private static final int EMPTY_VALUE = 0;
     private final int size;
     private final int squareSize;
-    private final int[] solution;
+    private final int[][] solution;
     private final Map<Pair<Integer, Integer>, Optional<Integer>> initialGrid;
     private final Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> sudokuGrid;
 
@@ -29,14 +30,15 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
     public SudokuLogicImpl(final int[] initialGrid, final int[] solution, final int size, final int squareSize) {
         this.sudokuGrid = new TreeMap<>(new PairComparator());
         this.initialGrid = new TreeMap<>(new PairComparator());
+        this.solution = new int[size][size];
         this.size = size;
         this.squareSize = squareSize;
-        this.solution = solution;
         int c = 0;
         for (int i = 0; i < this.size; i++) {
             for (int j = 0; j < this.size; j++) {
                 this.initialGrid.put(new Pair<>(i, j), initialGrid[c] == EMPTY_VALUE ? Optional.absent() : Optional.of(initialGrid[c]));
                 this.sudokuGrid.put(new Pair<>(i, j), initialGrid[c] == EMPTY_VALUE ? new Pair<>(Optional.absent(), false) : new Pair<>(Optional.of(initialGrid[c]), true));
+                this.solution[i][j] = solution[c];
                 c++;
             }
         }
@@ -45,17 +47,48 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
     @Override
     public final void hit(final int x, final int y, final int value) {
         final Pair<Integer, Integer> p = new Pair<>(x, y);
-        if (!initialGrid.get(p).isPresent()) {
-            sudokuGrid.put(p, new Pair<>(Optional.of(value), checkRow(x, value) && checkColumn(y, value) && checkSquare(x, y, value)));
+        if (!this.initialGrid.get(p).isPresent()) {
+            this.sudokuGrid.put(p, new Pair<>(Optional.of(value), this.checkRow(x, value) && this.checkColumn(y, value) && this.checkSquare(x, y, value)));
         }
 
     }
 
     @Override
     public final void remove(final int x, final int y) {
-        if (!initialGrid.get(new Pair<>(x, y)).isPresent()) {
-            sudokuGrid.put(new Pair<>(x, y), new Pair<>(Optional.absent(), false));
+        if (!this.initialGrid.get(new Pair<>(x, y)).isPresent()) {
+            this.sudokuGrid.put(new Pair<>(x, y), new Pair<>(Optional.absent(), false));
         }
+    }
+
+    @Override
+    public final boolean isDone() {
+        return sudokuGrid.entrySet()
+                         .stream()
+                         .map(e -> e.getValue().getValue())
+                         .allMatch(b -> b.equals(true));
+    }
+
+    @Override
+    public final List<Pair<Optional<Integer>, Boolean>> getValues() {
+        return sudokuGrid.entrySet()
+                         .stream()
+                         .map(e -> e.getValue())
+                         .collect(Collectors.toList());
+    }
+
+    @Override
+    public final String[] getInitialGrid() {
+        return this.initialGrid.entrySet().stream().map(i -> i.getValue().or(EMPTY_VALUE)).map(String::valueOf).toArray(String[]::new);
+    }
+
+    @Override
+    public final int getSize() {
+        return this.size;
+    }
+
+    @Override
+    public final int getSquareSize() {
+        return this.squareSize;
     }
 
     /**
@@ -65,7 +98,7 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
      * @return if value is unique in row
      */
     private boolean checkRow(final int x, final int value) {
-        return !sudokuGrid.entrySet()
+        return !this.sudokuGrid.entrySet()
                          .stream()
                          .filter(r -> r.getKey().getKey().equals(x))
                          .filter(m -> m.getValue().getKey().isPresent())
@@ -79,7 +112,7 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
      * @return if value is unique in column
      */
     private boolean checkColumn(final int y, final int value) {
-        return !sudokuGrid.entrySet()
+        return !this.sudokuGrid.entrySet()
                          .stream()
                          .filter(c -> c.getKey().getValue().equals(y))
                          .filter(m -> m.getValue().getKey().isPresent())
@@ -96,50 +129,12 @@ public class SudokuLogicImpl implements SudokuLogic, Serializable {
     private boolean checkSquare(final int x, final int y, final int value) {
         final int subX = x - x % squareSize;
         final int subY = y - y % squareSize;
-        return !sudokuGrid.entrySet()
+        return !this.sudokuGrid.entrySet()
                          .stream()
-                         .filter(r -> r.getKey().getKey() >= subX && r.getKey().getKey() < (subX + squareSize))
-                         .filter(c -> c.getKey().getValue() >= subY && c.getKey().getValue() < (subY + squareSize))
+                         .filter(r -> r.getKey().getKey() >= subX && r.getKey().getKey() < (subX + this.squareSize))
+                         .filter(c -> c.getKey().getValue() >= subY && c.getKey().getValue() < (subY + this.squareSize))
                          .filter(m -> m.getValue().getKey().isPresent())
                          .anyMatch(m -> m.getValue().getKey().get() == value);
-    }
-
-    @Override
-    public final boolean isDone() {
-        return sudokuGrid.entrySet()
-                         .stream()
-                         .map(e -> e.getValue().getValue())
-                         .allMatch(b -> b.equals(true));
-    }
-
-    @Override
-    public final Map<Pair<Integer, Integer>, Pair<Optional<Integer>, Boolean>> getValues() {
-        return Collections.unmodifiableMap(sudokuGrid);
-    }
-
-    @Override
-    public final String[] getSolution() {
-        return Arrays.stream(solution).mapToObj(Integer::toString).toArray(String[]::new);
-    }
-
-    @Override
-    public final int[] getSudokuGrid() {
-        return sudokuGrid.entrySet().stream().map(i -> i.getValue().getKey().or(EMPTY_VALUE)).mapToInt(x -> x).toArray();
-    }
-
-    @Override
-    public final String[] getInitialGrid() {
-        return initialGrid.entrySet().stream().map(i -> i.getValue().or(EMPTY_VALUE)).map(String::valueOf).toArray(String[]::new);
-    }
-
-    @Override
-    public final int getSize() {
-        return size;
-    }
-
-    @Override
-    public final int getSquareSize() {
-        return squareSize;
     }
 
     /**
