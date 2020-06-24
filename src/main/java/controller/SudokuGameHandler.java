@@ -4,6 +4,12 @@ import java.io.IOException;
 import model.SudokuLogic;
 import utilities.Difficulty;
 
+/**
+ * 
+ * Iterface for main controller of the game. 
+ *
+ */
+
 public interface SudokuGameHandler {
 
     /**
@@ -33,28 +39,28 @@ public interface SudokuGameHandler {
     boolean previousGameExist();
 
     /**
-     * 
-     * @param x
-     * @param y
-     * @param value
+     * Call model.hit.
+     * @param x of the cell
+     * @param y of the cell
+     * @param value of the cell
      */
     void hitCell(int x, int y, int value);
 
     /**
-     * 
-     * @param x
-     * @param y
+     * Call model.remove.
+     * @param x of the cell
+     * @param y of the cell
      */
     void removeCell(int x, int y);
+
     /**
      * 
-     * @return currentSettings
+     * @return current Settings
      */
     Settings getSettings();
 
     /**
-     * 
-     * @return
+     * @return current model
      */
     SudokuLogic getLogic();
 }

@@ -2,6 +2,10 @@ package controller;
 
 import utilities.Theme;
 
+/**
+* The implementation of Settings.
+*/
+
 public class SettingsImpl implements Settings {
 
     private Theme theme;

@@ -14,6 +14,12 @@ import javafx.scene.control.Alert.AlertType;
 import utilities.Difficulty;
 import utilities.Scenes;
 
+/**
+ * 
+ * Controller for HomeScene.
+ *
+ */
+
 public class HomeControllerImpl implements SceneController {
 
     private View view;

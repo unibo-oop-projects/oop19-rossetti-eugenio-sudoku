@@ -7,6 +7,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ToggleButton;
 import utilities.Scenes;
 
+/**
+ * 
+ * Controller for SettingsScene.
+ *
+ */
+
 public class SettingsControllerImpl implements SceneController {
 
     private static final String ON = "ON";

@@ -1,8 +1,7 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.util.Optional;
+import com.google.common.base.Optional;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
@@ -36,9 +35,9 @@ class SudokuLogicImplTest {
     @Test
     public void testGetInitial() {
         // test initial board 
-        final String[] s = Stream.of(initialGrid).map(String::valueOf).toArray(String[]::new);
+        final String[] initial = model.getInitialGrid();
         for (int i = 0; i < initialGrid.length; i++) {
-            assertEquals(model.getInitialGrid()[i], s[i]);
+            assertEquals(initial[i], String.valueOf(initialGrid[i]));
         }
     }
 
@@ -50,24 +49,27 @@ class SudokuLogicImplTest {
         assertEquals(model.getValues().get(0).getKey().get(), 1);
         assertEquals(model.getValues().get(1).getKey().get(), 3);
         //hitting an initial value does not change board
-        assertEquals(model.getValues().get(28).getKey().get(), 5);
+        assertEquals(model.getValues().get(28).getKey().get(), 3);
     }
 
+    @Test
     public void testRemove() {
         model.remove(0, 0);
         model.remove(0, 1);
         model.remove(3, 1);
-        assertEquals(model.getValues().get(0).getKey(), Optional.empty());
-        assertEquals(model.getValues().get(1).getKey().get(), Optional.empty());
+        assertEquals(model.getValues().get(0).getKey(), Optional.absent());
+        assertEquals(model.getValues().get(1).getKey(), Optional.absent());
         //removing an initial value does not change board
-        assertEquals(model.getValues().get(28).getKey().get(), Optional.of(5));
+        assertEquals(model.getValues().get(28).getKey(), Optional.of(3));
     }
 
+    @Test
     public void testIsDone() {
+        assertEquals(model.isDone(), false);
         int c = 0;
         for (int i = 0; i < SUDOKU_SIZE; i++) {
             for (int j = 0; j < SUDOKU_SIZE; j++) {
-                model.hit(i, j, initialGrid[c]);
+                model.hit(i, j, solution[c]);
                 c++;
             }
         }

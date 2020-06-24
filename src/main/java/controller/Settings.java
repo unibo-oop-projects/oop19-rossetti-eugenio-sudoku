@@ -4,7 +4,7 @@ import utilities.Theme;
 
 /**
  * 
- * Interface for SettingsImpl.
+ * Interface for settings of the game.
  *
  */
 public interface Settings {
@@ -30,6 +30,10 @@ public interface Settings {
      * Enabled the assists.
      */
     void setAssists();
-    
+
+    /**
+     * Get the actual theme.
+     * @return actual theme
+     */
     Theme getTheme();
 }

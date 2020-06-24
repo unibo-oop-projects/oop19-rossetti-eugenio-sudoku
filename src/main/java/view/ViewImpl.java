@@ -12,6 +12,12 @@ import javafx.stage.Stage;
 import javafx.util.Pair;
 import utilities.Scenes;
 
+/**
+ * 
+ * The implementation of View.
+ *
+ */
+
 public class ViewImpl implements View {
 
     private static final String TITLE = "SuDoKu";
@@ -20,6 +26,10 @@ public class ViewImpl implements View {
     private GameController gameController;
     private Scenes actualScene;
 
+    /**
+     * 
+     * @param stage of the view
+     */
     public ViewImpl(final Stage stage) {
         this.stage = stage;
         this.gameHandler = new SudokuGameHandlerImpl(this);

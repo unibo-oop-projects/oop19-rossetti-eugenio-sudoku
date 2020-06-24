@@ -23,6 +23,12 @@ import javafx.scene.layout.HBox;
 import javafx.util.Pair;
 import utilities.Scenes;
 
+/**
+ * 
+ * Implementation of GameController.
+ *
+ */
+
 public class GameControllerImpl implements GameController {
 
     private static final String EMPTY_CELL = "";
@@ -67,7 +73,7 @@ public class GameControllerImpl implements GameController {
     }
 
     /**
-     * 
+     * Build the initial grid and buttons.
      */
     private void buildGrid() {
         this.textFieldList = new ArrayList<>();
@@ -77,9 +83,9 @@ public class GameControllerImpl implements GameController {
     }
 
     /**
-     * 
+     * Check if a string is empty.
      * @param s
-     * @return
+     * @return string value 
      */
     private String checkStringValue(final String s) {
         if (s.equals(EMPTY)) {
@@ -104,16 +110,16 @@ public class GameControllerImpl implements GameController {
     }
 
     /**
-     * 
-     * @param field
-     * @param value
+     * Show errors.
+     * @param field of the error
+     * @param value of the cell
      */
     private void showErrors(final TextField field, final boolean value) {
         field.pseudoClassStateChanged(error, !value);
     }
 
     /**
-     * 
+     * Highlights same digits of current selected cell.
      */
     private void highlightSameDigits() {
         if (this.selectedTextField != null) {
@@ -130,7 +136,7 @@ public class GameControllerImpl implements GameController {
 
 
     /**
-     * 
+     * Initialize the textfields grid.
      */
     private void setTextFields() {
         final String[] initialgrid = this.handler.getLogic().getInitialGrid();
@@ -172,8 +178,8 @@ public class GameControllerImpl implements GameController {
     }
 
     /**
-     * 
-     * @param value
+     * Initialize input buttons.
+     * @param value for the button
      */
     private void setInputButtons(final int value) {
         final Button numBtn = new Button(String.valueOf(value + 1));
@@ -192,7 +198,7 @@ public class GameControllerImpl implements GameController {
     }
 
     /**
-     * 
+     * Initialize deleteBtn.
      */
     private void setDeleteButton() {
         this.delete.setOnAction(e -> {
@@ -207,15 +213,14 @@ public class GameControllerImpl implements GameController {
     }
 
     /**
-     * 
-     * @param name
+     * @param name of pseudoclass to deselect
      */
     private void deselectPseudoClass(final PseudoClass name) {
         this.textFieldList.forEach(elem -> elem.pseudoClassStateChanged(name, false));
     }
     /**
-     * 
-     * @param text
+     * All possible highlights for a textfield.
+     * @param text selected
      */
     private void allHighlights(final TextField text) {
         this.deselectPseudoClass(highlight);
@@ -227,8 +232,8 @@ public class GameControllerImpl implements GameController {
     }
 
     /**
-     * 
-     * @param row
+     * Highlights row of a cell.
+     * @param row of the cell
      */
     private void highlightSameRow(final int row) {
         this.positionGrid.entrySet()
@@ -240,8 +245,8 @@ public class GameControllerImpl implements GameController {
     }
 
     /**
-     * 
-     * @param col
+     * Highlights column of a cell.
+     * @param col of the cell
      */
     private void highlightSameColumn(final int col) {
         this.positionGrid.entrySet()
@@ -253,9 +258,9 @@ public class GameControllerImpl implements GameController {
     }
 
     /**
-     * 
-     * @param row
-     * @param col
+     * Highlights subgrid of a cell.
+     * @param row of the cell
+     * @param col of the cell
      */
     private void highlightSameSquare(final int row, final int col) {
         final int subRow = row - row % this.handler.getLogic().getSquareSize();

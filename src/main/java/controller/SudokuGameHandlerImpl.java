@@ -20,6 +20,10 @@ import utilities.Difficulty;
 import utilities.Scenes;
 import view.View;
 
+/**
+ * Implementation of SudokuGameHandler. 
+ */
+
 public class SudokuGameHandlerImpl implements SudokuGameHandler {
     private static final int SUDOKU_SIZE = 9;
     private static final int SUDOKU_SQUARE_SIZE = 3;
@@ -37,8 +41,7 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
     private SudokuLogic model;
 
     /**
-     * 
-     * @param view
+     * @param view of the game
      */
     public SudokuGameHandlerImpl(final View view) {
         this.settings = new SettingsImpl();

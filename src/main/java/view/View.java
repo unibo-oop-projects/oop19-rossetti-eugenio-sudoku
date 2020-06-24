@@ -8,19 +8,19 @@ import utilities.Scenes;
 public interface View {
 
     /**
-     * 
+     * Initialize the view.
      */
     void init();
 
     /**
-     * 
+     * Set the next scene.
      * @param nextScene
      */
     void setScene(Scenes nextScene);
 
     /**
-     * 
-     * @param list
+     * Update the game board.
+     * @param list of new values for the board
      */
     void boardUpdate(List<Pair<Optional<Integer>, Boolean>> list);
 }

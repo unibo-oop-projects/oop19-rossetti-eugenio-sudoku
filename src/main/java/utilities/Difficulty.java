@@ -24,6 +24,10 @@ public enum Difficulty {
 
     private final String name;
 
+    /**
+     * Create a new Difficulty.
+     * @param name
+     */
     Difficulty(final String name) {
         this.name = name;
     }
