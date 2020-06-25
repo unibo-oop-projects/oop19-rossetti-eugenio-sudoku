@@ -61,7 +61,6 @@ public class GameControllerImpl implements GameController {
         alert.showAndWait();
         if (alert.getResult() == ButtonType.YES) {
             this.handler.saveGame();
-            this.view.setScene(Scenes.HOME);
         }
     }
 

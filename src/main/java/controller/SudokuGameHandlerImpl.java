@@ -78,6 +78,7 @@ public class SudokuGameHandlerImpl implements SudokuGameHandler {
     public final void saveGame() throws IOException {
         final File file = new File(SAVE_PATH);
         saveFile(file, model);
+        this.view.setScene(Scenes.HOME);
     }
 
     @Override
